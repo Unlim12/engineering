@@ -1,2 +1,4 @@
-# engineering
-Engineering, automation and system integration.
+# Professional Portfolio — Express v0.2.0
+Local release candidate, not approved for publication. Ukrainian static HTML/CSS; no runtime dependencies. Open index.html locally or run `python -m http.server 8000` from this folder and open http://localhost:8000/. The public CV is in documents/. Relative links support a repository subpath. profile.json is a content reference; HTML is currently edited directly (no generator). No private source materials included. Before publishing: owner reviews employer names, case scope and metrics; approves repository and URL separately. Upload only this folder’s reviewed files to GitHub Pages; never upload the private workspace. No contacts or external profile links until authorized. Astro, EN, full schema validation, CI and Lighthouse audit deferred. Browser checks used injected local HTML/CSS because file navigation was blocked in the test environment. No live hosting test yet.
+
+Updated case descriptions, neutral achievements section, remote wording. Local draft; publication not authorized.
