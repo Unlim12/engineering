@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "weighting": {
+    "primaryProfileCoefficient": 2,
+    "additionalProfileCoefficient": 1,
+    "tieBreak": "universal-order"
+  },
+  "entitySets": {
+    "cases": ["P01", "P03", "P04", "P02", "P14", "P13"],
+    "skills": ["integrations", "development", "infrastructure", "engineering-processes"],
+    "achievements": ["security-audit", "team-organization", "lighthouse-improvement"]
+  },
+  "profiles": [
+    {
+      "id": "automation",
+      "label": "Automation",
+      "role": "Business Automation Engineer",
+      "summary": "Проєктую внутрішні інструменти та інтеграції для автоматизації бізнес-процесів. Поєдную програмну розробку, обробку даних і моніторинг для вирішення операційних завдань.",
+      "caseOrder": ["P03", "P01", "P14", "P13", "P04", "P02"],
+      "skillOrder": ["integrations", "development", "engineering-processes", "infrastructure"],
+      "achievementOrder": ["lighthouse-improvement", "security-audit", "team-organization"]
+    },
+    {
+      "id": "integration",
+      "label": "Integration",
+      "role": "System Integration Engineer",
+      "summary": "Розробляю API-інтеграції та забезпечую обмін даними між інформаційними системами. Працюю з webhooks, обробкою подій, валідацією даних, дедуплікацією та діагностикою інтеграцій.",
+      "caseOrder": ["P01", "P03", "P02", "P13", "P14", "P04"],
+      "skillOrder": ["integrations", "development", "infrastructure", "engineering-processes"],
+      "achievementOrder": ["security-audit", "lighthouse-improvement", "team-organization"]
+    },
+    {
+      "id": "leadership",
+      "label": "Leadership",
+      "role": "Technical Lead / Engineering Operations",
+      "summary": "Поєдную досвід технічного управління та практичної розробки. Організовую роботу технічних команд, стандартизую процеси, впроваджую інструменти контролю якості й автоматизації.",
+      "caseOrder": ["P04", "P14", "P02", "P03", "P01", "P13"],
+      "skillOrder": ["engineering-processes", "integrations", "infrastructure", "development"],
+      "achievementOrder": ["team-organization", "lighthouse-improvement", "security-audit"]
+    },
+    {
+      "id": "development",
+      "label": "Development",
+      "role": "Full-Stack Developer",
+      "summary": "Розробляю вебрішення, внутрішні інструменти та API-інтеграції. Маю комерційний досвід PHP, JavaScript, компонентної веброзробки й автоматизації технічних процесів.",
+      "caseOrder": ["P01", "P14", "P13", "P02", "P03", "P04"],
+      "skillOrder": ["development", "integrations", "engineering-processes", "infrastructure"],
+      "achievementOrder": ["lighthouse-improvement", "security-audit", "team-organization"]
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "role": "Business Automation & Integration Engineer",
+      "summary": "Використовую AI-інструменти для проєктування, розробки, аналізу та перевірки програмних рішень. Поєдную цей підхід із комерційним досвідом системних інтеграцій та автоматизації бізнес-процесів.",
+      "caseOrder": ["P13", "P03", "P01", "P14", "P02", "P04"],
+      "skillOrder": ["engineering-processes", "development", "integrations", "infrastructure"],
+      "achievementOrder": ["lighthouse-improvement", "security-audit", "team-organization"]
+    }
+  ]
+}
