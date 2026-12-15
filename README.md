@@ -27,6 +27,12 @@ contribution and results.
 
 ## Local Development
 
+Rebuild the page from `content/catalog.json`:
+
+```bash
+node scripts/build-site.mjs
+```
+
 Run a local HTTP server:
 
 ```bash

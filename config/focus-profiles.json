@@ -1,60 +1,324 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "weighting": {
     "primaryProfileCoefficient": 2,
     "additionalProfileCoefficient": 1,
     "tieBreak": "universal-order"
   },
   "entitySets": {
-    "cases": ["P01", "P03", "P04", "P02", "P14", "P13"],
-    "skills": ["integrations", "development", "infrastructure", "engineering-processes"],
-    "achievements": ["security-audit", "team-organization", "lighthouse-improvement"]
+    "cases": [
+      "P01",
+      "P03",
+      "P04",
+      "P02",
+      "P14",
+      "P05",
+      "P06",
+      "P17",
+      "P11",
+      "P07",
+      "P15",
+      "P08",
+      "P09",
+      "P12",
+      "P13",
+      "P16"
+    ],
+    "skills": [
+      "integrations",
+      "automation",
+      "monitoring",
+      "development",
+      "quality",
+      "infrastructure",
+      "engineering-processes",
+      "ai-engineering"
+    ],
+    "achievements": [
+      "security-audit",
+      "team-organization",
+      "lighthouse-improvement",
+      "pererva-lead"
+    ],
+    "specializations": [
+      "u-automate",
+      "u-integrate",
+      "u-monitor",
+      "u-tools",
+      "u-quality",
+      "u-team",
+      "a-ops",
+      "a-int",
+      "a-mon",
+      "a-tools",
+      "a-qa",
+      "a-proc",
+      "i-sys",
+      "i-data",
+      "i-events",
+      "i-diag",
+      "i-infra",
+      "ai-agents",
+      "ai-req",
+      "ai-split",
+      "ai-check",
+      "ai-release",
+      "l-team",
+      "l-kpi",
+      "l-review",
+      "l-qa",
+      "l-auto",
+      "l-docs",
+      "d-stack",
+      "d-components",
+      "d-api",
+      "d-config",
+      "d-i18n",
+      "d-ui",
+      "d-perf",
+      "d-ops"
+    ]
   },
   "profiles": [
     {
       "id": "automation",
       "label": "Automation",
       "role": "Business Automation Engineer",
-      "summary": "Проєктую внутрішні інструменти та інтеграції для автоматизації бізнес-процесів. Поєдную програмну розробку, обробку даних і моніторинг для вирішення операційних завдань.",
-      "caseOrder": ["P03", "P01", "P14", "P13", "P04", "P02"],
-      "skillOrder": ["integrations", "development", "engineering-processes", "infrastructure"],
-      "achievementOrder": ["lighthouse-improvement", "security-audit", "team-organization"]
+      "summary": "Автоматизую повторювані операції, розробляю внутрішні інструменти й інтеграції. Маю комерційний досвід розробки, моніторингу, обробки даних, контролю якості і роботи з технічними командами.",
+      "caseOrder": [
+        "P03",
+        "P17",
+        "P01",
+        "P06",
+        "P14",
+        "P02",
+        "P05",
+        "P04",
+        "P07",
+        "P15",
+        "P16",
+        "P11",
+        "P08",
+        "P09",
+        "P12",
+        "P13"
+      ],
+      "skillOrder": [
+        "automation",
+        "integrations",
+        "monitoring",
+        "quality",
+        "development",
+        "engineering-processes",
+        "infrastructure",
+        "ai-engineering"
+      ],
+      "achievementOrder": [
+        "security-audit",
+        "lighthouse-improvement",
+        "team-organization",
+        "pererva-lead"
+      ],
+      "specializationOrder": [
+        "a-ops",
+        "a-int",
+        "a-mon",
+        "a-tools",
+        "a-qa",
+        "a-proc"
+      ]
     },
     {
       "id": "integration",
       "label": "Integration",
       "role": "System Integration Engineer",
-      "summary": "Розробляю API-інтеграції та забезпечую обмін даними між інформаційними системами. Працюю з webhooks, обробкою подій, валідацією даних, дедуплікацією та діагностикою інтеграцій.",
-      "caseOrder": ["P01", "P03", "P02", "P13", "P14", "P04"],
-      "skillOrder": ["integrations", "development", "infrastructure", "engineering-processes"],
-      "achievementOrder": ["security-audit", "lighthouse-improvement", "team-organization"]
+      "summary": "З’єдную форми, облік і зовнішні сервіси через REST API, webhooks і S2S. Узгоджую браузерні та серверні події, реалізую механізми дедуплікації та контролю повторного надсилання. Діагностую обмін за логами і супроводжую серверну інфраструктуру.",
+      "caseOrder": [
+        "P01",
+        "P05",
+        "P03",
+        "P15",
+        "P11",
+        "P02",
+        "P06",
+        "P04",
+        "P14",
+        "P17",
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P13",
+        "P16"
+      ],
+      "skillOrder": [
+        "integrations",
+        "monitoring",
+        "infrastructure",
+        "development",
+        "automation",
+        "quality",
+        "engineering-processes",
+        "ai-engineering"
+      ],
+      "achievementOrder": [
+        "security-audit",
+        "lighthouse-improvement",
+        "team-organization",
+        "pererva-lead"
+      ],
+      "specializationOrder": [
+        "i-sys",
+        "i-data",
+        "i-events",
+        "i-diag",
+        "i-infra"
+      ]
     },
     {
       "id": "leadership",
       "label": "Leadership",
       "role": "Technical Lead / Engineering Operations",
-      "summary": "Поєдную досвід технічного управління та практичної розробки. Організовую роботу технічних команд, стандартизую процеси, впроваджую інструменти контролю якості й автоматизації.",
-      "caseOrder": ["P04", "P14", "P02", "P03", "P01", "P13"],
-      "skillOrder": ["engineering-processes", "integrations", "infrastructure", "development"],
-      "achievementOrder": ["team-organization", "lighthouse-improvement", "security-audit"]
+      "summary": "Організовую роботу технічної команди і сам пишу код. Планую задачі, тримаю якість, стандарти і автоматизую повторювані перевірки.",
+      "caseOrder": [
+        "P04",
+        "P14",
+        "P17",
+        "P02",
+        "P06",
+        "P12",
+        "P01",
+        "P03",
+        "P05",
+        "P11",
+        "P07",
+        "P15",
+        "P08",
+        "P09",
+        "P13",
+        "P16"
+      ],
+      "skillOrder": [
+        "engineering-processes",
+        "quality",
+        "automation",
+        "development",
+        "integrations",
+        "monitoring",
+        "infrastructure",
+        "ai-engineering"
+      ],
+      "achievementOrder": [
+        "team-organization",
+        "pererva-lead",
+        "lighthouse-improvement",
+        "security-audit"
+      ],
+      "specializationOrder": [
+        "l-team",
+        "l-kpi",
+        "l-review",
+        "l-qa",
+        "l-auto",
+        "l-docs"
+      ]
     },
     {
       "id": "development",
       "label": "Development",
       "role": "Full-Stack Developer",
-      "summary": "Розробляю вебрішення, внутрішні інструменти та API-інтеграції. Маю комерційний досвід PHP, JavaScript, компонентної веброзробки й автоматизації технічних процесів.",
-      "caseOrder": ["P01", "P14", "P13", "P02", "P03", "P04"],
-      "skillOrder": ["development", "integrations", "engineering-processes", "infrastructure"],
-      "achievementOrder": ["lighthouse-improvement", "security-audit", "team-organization"]
+      "summary": "Розробляю вебрішення на PHP і JavaScript: компоненти, REST API, конфігураційні шаблони і супровід. Vue.js, Blade/Laravel, WordPress і OpenCart — попередній комерційний досвід.",
+      "caseOrder": [
+        "P06",
+        "P01",
+        "P17",
+        "P09",
+        "P08",
+        "P14",
+        "P16",
+        "P03",
+        "P04",
+        "P02",
+        "P05",
+        "P11",
+        "P07",
+        "P15",
+        "P12",
+        "P13"
+      ],
+      "skillOrder": [
+        "development",
+        "integrations",
+        "automation",
+        "quality",
+        "infrastructure",
+        "monitoring",
+        "engineering-processes",
+        "ai-engineering"
+      ],
+      "achievementOrder": [
+        "lighthouse-improvement",
+        "security-audit",
+        "team-organization",
+        "pererva-lead"
+      ],
+      "specializationOrder": [
+        "d-stack",
+        "d-components",
+        "d-api",
+        "d-config",
+        "d-i18n",
+        "d-ui",
+        "d-perf",
+        "d-ops"
+      ]
     },
     {
       "id": "ai",
       "label": "AI",
       "role": "Business Automation & Integration Engineer",
-      "summary": "Використовую AI-інструменти для проєктування, розробки, аналізу та перевірки програмних рішень. Поєдную цей підхід із комерційним досвідом системних інтеграцій та автоматизації бізнес-процесів.",
-      "caseOrder": ["P13", "P03", "P01", "P14", "P02", "P04"],
-      "skillOrder": ["engineering-processes", "development", "integrations", "infrastructure"],
-      "achievementOrder": ["lighthouse-improvement", "security-audit", "team-organization"]
+      "summary": "Веду розробку з AI coding agents: формулюю вимоги, ділю задачу, перевіряю код і доводжу зміну до релізу. Комерційно розробляю автоматизацію, інтеграції та контроль якості.",
+      "caseOrder": [
+        "P16",
+        "P13",
+        "P17",
+        "P03",
+        "P01",
+        "P14",
+        "P04",
+        "P02",
+        "P05",
+        "P06",
+        "P11",
+        "P07",
+        "P15",
+        "P08",
+        "P09",
+        "P12"
+      ],
+      "skillOrder": [
+        "ai-engineering",
+        "automation",
+        "integrations",
+        "development",
+        "quality",
+        "monitoring",
+        "engineering-processes",
+        "infrastructure"
+      ],
+      "achievementOrder": [
+        "lighthouse-improvement",
+        "security-audit",
+        "team-organization",
+        "pererva-lead"
+      ],
+      "specializationOrder": [
+        "ai-agents",
+        "ai-req",
+        "ai-split",
+        "ai-check",
+        "ai-release"
+      ]
     }
   ]
 }

@@ -55,14 +55,24 @@
     return typeof value === "string" && value.trim() !== "" && value.indexOf("<") === -1 && value.indexOf(">") === -1;
   }
 
+  function isKnownList(order, allowed) {
+    if (!Array.isArray(order) || !order.length) return false;
+    var seen = new Set();
+    return order.every(function (id) {
+      if (typeof id !== "string" || seen.has(id) || allowed.indexOf(id) === -1) return false;
+      seen.add(id);
+      return true;
+    });
+  }
+
   function validateConfig(config, domIds) {
-    if (!config || config.schemaVersion !== 1 || !config.weighting || !config.entitySets || !Array.isArray(config.profiles)) {
+    if (!config || config.schemaVersion !== 2 || !config.weighting || !config.entitySets || !Array.isArray(config.profiles)) {
       return null;
     }
     if (config.weighting.primaryProfileCoefficient !== 2 || config.weighting.additionalProfileCoefficient !== 1 || config.weighting.tieBreak !== "universal-order") {
       return null;
     }
-    if (!sameList(config.entitySets.cases, domIds.cases) || !sameList(config.entitySets.skills, domIds.skills) || !sameList(config.entitySets.achievements, domIds.achievements)) {
+    if (!sameList(config.entitySets.cases, domIds.cases) || !sameList(config.entitySets.skills, domIds.skills) || !sameList(config.entitySets.achievements, domIds.achievements) || !sameList(config.entitySets.specializations, domIds.specializations)) {
       return null;
     }
     var byId = new Map();
@@ -72,6 +82,7 @@
       if (!isPermutation(profile.caseOrder, domIds.cases) || !isPermutation(profile.skillOrder, domIds.skills) || !isPermutation(profile.achievementOrder, domIds.achievements)) {
         return;
       }
+      if (!isKnownList(profile.specializationOrder, domIds.specializations)) return;
       byId.set(profile.id, profile);
     });
     var complete = PROFILE_IDS.every(function (id) {
@@ -119,29 +130,37 @@
     var cases = Array.prototype.slice.call(doc.querySelectorAll("[data-case]"));
     var skills = Array.prototype.slice.call(doc.querySelectorAll("[data-skill]"));
     var achievements = Array.prototype.slice.call(doc.querySelectorAll("[data-achievement]"));
-    if (!role || !summary || !cases.length || !skills.length || !achievements.length) return null;
+    var specializations = Array.prototype.slice.call(doc.querySelectorAll("[data-specialization]"));
+    var notes = Array.prototype.slice.call(doc.querySelectorAll("[data-experience-note]"));
+    if (!role || !summary || !cases.length || !skills.length || !achievements.length || !specializations.length) return null;
     var caseParent = cases[0].parentElement;
     var skillParent = skills[0].parentElement;
     var achievementParent = achievements[0].parentElement;
-    if (!caseParent || !skillParent || !achievementParent) return null;
+    var specializationParent = specializations[0].parentElement;
+    if (!caseParent || !skillParent || !achievementParent || !specializationParent) return null;
     if (cases.some(function (node) { return node.parentElement !== caseParent; })) return null;
     if (skills.some(function (node) { return node.parentElement !== skillParent; })) return null;
     if (achievements.some(function (node) { return node.parentElement !== achievementParent; })) return null;
+    if (specializations.some(function (node) { return node.parentElement !== specializationParent; })) return null;
     var ids = {
       cases: attributeList(cases, "data-case"),
       skills: attributeList(skills, "data-skill"),
-      achievements: attributeList(achievements, "data-achievement")
+      achievements: attributeList(achievements, "data-achievement"),
+      specializations: attributeList(specializations, "data-specialization")
     };
-    if (!unique(ids.cases) || !unique(ids.skills) || !unique(ids.achievements)) return null;
+    if (!unique(ids.cases) || !unique(ids.skills) || !unique(ids.achievements) || !unique(ids.specializations)) return null;
     return {
       role: role,
       summary: summary,
       cases: cases,
       skills: skills,
       achievements: achievements,
+      specializations: specializations,
+      notes: notes,
       caseParent: caseParent,
       skillParent: skillParent,
       achievementParent: achievementParent,
+      specializationParent: specializationParent,
       ids: ids
     };
   }
@@ -162,13 +181,29 @@
     });
   }
 
-  function applyTargeting(dom, profile, orders) {
+  function visibleSpecializations(selected) {
+    var seen = new Set();
+    var order = [];
+    selected.forEach(function (profile) {
+      profile.specializationOrder.forEach(function (id) {
+        if (seen.has(id)) return;
+        seen.add(id);
+        order.push(id);
+      });
+    });
+    return order;
+  }
+
+  function applyTargeting(dom, profile, orders, specializationIds) {
     var snapshot = {
       role: dom.role.textContent,
       summary: dom.summary.textContent,
       cases: dom.cases.slice(),
       skills: dom.skills.slice(),
-      achievements: dom.achievements.slice()
+      achievements: dom.achievements.slice(),
+      specializations: dom.specializations.slice(),
+      specializationHidden: dom.specializations.map(function (node) { return node.hidden; }),
+      noteHidden: dom.notes.map(function (node) { return node.hidden; })
     };
     try {
       dom.role.textContent = profile.role;
@@ -176,6 +211,19 @@
       reorder(dom.caseParent, orders.cases);
       reorder(dom.skillParent, orders.skills);
       reorder(dom.achievementParent, orders.achievements);
+      var selected = new Set(specializationIds);
+      var specializationNodes = nodesInOrder(dom.specializations, specializationIds, "data-specialization");
+      if (specializationNodes.indexOf(undefined) !== -1) throw new Error("specialization");
+      specializationNodes.forEach(function (node) { node.hidden = false; });
+      dom.specializations.forEach(function (node) {
+        if (!selected.has(node.getAttribute("data-specialization"))) node.hidden = true;
+      });
+      reorder(dom.specializationParent, specializationNodes.concat(dom.specializations.filter(function (node) {
+        return !selected.has(node.getAttribute("data-specialization"));
+      })));
+      dom.notes.forEach(function (node) {
+        node.hidden = node.getAttribute("data-experience-note") !== profile.id;
+      });
       return true;
     } catch (error) {
       dom.role.textContent = snapshot.role;
@@ -183,6 +231,9 @@
       reorder(dom.caseParent, snapshot.cases);
       reorder(dom.skillParent, snapshot.skills);
       reorder(dom.achievementParent, snapshot.achievements);
+      reorder(dom.specializationParent, snapshot.specializations);
+      snapshot.specializations.forEach(function (node, index) { node.hidden = snapshot.specializationHidden[index]; });
+      dom.notes.forEach(function (node, index) { node.hidden = snapshot.noteHidden[index]; });
       return false;
     }
   }
@@ -224,6 +275,7 @@
     var caseNodes = nodesInOrder(dom.cases, caseOrder, "data-case");
     var skillNodes = nodesInOrder(dom.skills, skillOrder, "data-skill");
     var achievementNodes = nodesInOrder(dom.achievements, achievementOrder, "data-achievement");
+    var specializationIds = visibleSpecializations(selected);
     if (caseNodes.indexOf(undefined) !== -1 || skillNodes.indexOf(undefined) !== -1 || achievementNodes.indexOf(undefined) !== -1) {
       return { applied: false, reason: "dom-mismatch" };
     }
@@ -232,7 +284,7 @@
       cases: caseNodes,
       skills: skillNodes,
       achievements: achievementNodes
-    });
+    }, specializationIds);
     if (!applied) return { applied: false, reason: "apply" };
     return {
       applied: true,

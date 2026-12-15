@@ -1,10 +1,354 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Богдан Шестаков — автоматизація бізнес-процесів, системні інтеграції та внутрішні інструменти. Інженерні кейси і професійний досвід." name="description"/><title>Богдан Шестаков — Engineering Portfolio</title><link href="style.css" rel="stylesheet"/><link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<html lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Богдан Шестаков розробляє внутрішні інструменти, з’єднує системи через API і автоматизує повторювані операції."/>
+<title>Богдан Шестаков — Engineering Portfolio</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link rel="canonical" href="https://unlim12.github.io/engineering/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Богдан Шестаков — Engineering Portfolio"/>
-<meta property="og:description" content="Богдан Шестаков — автоматизація бізнес-процесів, системні інтеграції та внутрішні інструменти. Інженерні кейси і професійний досвід."/>
+<meta property="og:description" content="Богдан Шестаков розробляє внутрішні інструменти, з’єднує системи через API і автоматизує повторювані операції."/>
 <meta property="og:url" content="https://unlim12.github.io/engineering/"/>
 <meta property="og:locale" content="uk_UA"/>
 <meta property="og:site_name" content="Engineering"/>
-</head><body><a class="skip" href="#main">До основного вмісту</a><header><nav aria-label="Основна навігація"><a aria-label="На початок" class="brand" href="#main">BS.</a><div><a href="#cases">Кейси</a><a href="#experience">Досвід</a><a href="#skills">Навички</a><a href="documents/CV_UA_PUBLIC.pdf">CV</a></div></nav></header><main id="main"><section class="hero"><div class="eyebrow">Engineering / Automation / Integration</div><h1>Богдан Шестаков</h1><p class="role" data-focus-role>Business Automation &amp; Integration Engineer</p><p data-focus-summary>Проєктую та впроваджую внутрішні інструменти, API-інтеграції та системи моніторингу. Поєдную досвід розробки, інфраструктури й технічного управління для вирішення операційних завдань бізнесу. Використовую AI coding tools із перевіркою результатів.</p><p class="availability">Україна · Віддалена робота</p><div class="actions"><a class="btn primary" href="#cases">Переглянути кейси</a><a class="btn" download="" href="documents/CV_UA_PUBLIC.pdf">Завантажити CV · PDF</a></div></section><div class="metrics"><h2>Ключові досягнення</h2><p data-achievement="security-audit">Аудит безпеки щонайменше 1000 вебресурсів за 3–4 дні.</p><p data-achievement="team-organization">Організація роботи технічного відділу з 9 співробітників.</p><p data-achievement="lighthouse-improvement">Зростання частки сайтів у зеленій зоні Lighthouse з 60% до 90%.</p></div><section class="content" id="cases"><h2>Інженерні кейси</h2><p class="intro">Реальні задачі, власний внесок та результати. Схеми узагальнені; дані й вихідний код роботодавців не публікуються.</p><div class="cases"><article class="case" data-case="P01"><div class="tag">P01 · PHP · REST API · Webhooks</div><h3>Інтеграція інформаційних систем</h3><p>Вебформи, внутрішня система обліку та зовнішні платформи використовували різні формати заявок, ідентифікатори й статуси.</p><details open=""><summary>Мій внесок та реалізація</summary><p>Аналізував документацію API та створював PHP-адаптери: зіставлення полів, авторизація, HTTP/JSON, перевірка обов’язкових даних і відповідей сервісу. Для зворотного обміну налаштовував webhooks, відповідність статусів, логування та захист від повторної відправки.</p><div class="flow"><b>Концептуальна схема</b><br/>Вхідні дані → Валідація → API-адаптер → Зовнішній сервіс → Статус</div></details><p class="result"><b>Результат. </b>Реалізовані адаптери забезпечують передачу заявок і повернення статусів до внутрішньої системи. Логи допомагають діагностувати помилки обміну; це набір інтеграцій, а не єдина централізована платформа.</p></article><article class="case" data-case="P03"><div class="tag">P03 · API · Telegram · Automation</div><h3>Моніторинг операційних винятків</h3><p>Проблемні заявки потрібно було регулярно знаходити та звіряти між системами, не створюючи повторних сповіщень.</p><details open=""><summary>Мій внесок та реалізація</summary><p>Розробив інструмент, який отримує записи через API, відбирає кандидатів та зіставляє їх за ідентифікаторами. Зберігає стан попередньої перевірки, щоб відрізняти нові випадки від уже відомих; передбачено Telegram-сповіщення та діагностичні логи.</p><div class="flow"><b>Концептуальна схема</b><br/>API → Фільтрація → Зіставлення → Контроль стану → Сповіщення</div></details><p class="result"><b>Результат. </b>Інструмент реалізований і використовується для регулярних перевірок. Економію часу та гарантовану доставку сповіщень не оцінював.</p></article><article class="case" data-case="P04"><div class="tag">P04 · KPI · Agile · Leadership</div><h3>Організація технічного відділу</h3><p>Технічному відділу потрібні були єдині правила роботи, передбачувана якість та контроль виконання завдань.</p><details open=""><summary>Мій внесок та реалізація</summary><p>Організував планування й розподіл завдань, систему KPI та перевірку якості. Створив бібліотеку повторно використовуваних компонентів, стандарти розробки, технічні інструкції та правила кібербезпеки. Для оцінки продуктивності використовував пакетні перевірки Lighthouse.</p><div class="flow"><b>Концептуальна схема</b><br/>Завдання → Розробка → Перевірка → Зворотний зв’язок</div></details><p class="result"><b>Результат. </b>Організовано роботу відділу з 9 співробітників. Частка сайтів у зеленій зоні Lighthouse зросла з 60% до 90%; окремо економію часу не вимірював.</p></article><article class="case" data-case="P02"><div class="tag">P02 · Python · Linux · Security</div><h3>Автоматизація аудиту безпеки</h3><p>Масове зараження вебресурсів вимагало перевірки великої кількості сайтів на шкідливий код і підозрілі зовнішні залежності.</p><details open=""><summary>Мій внесок та реалізація</summary><p>Розробив Python-інструменти для пакетного сканування, аналізу підключень у різних користувацьких контекстах та класифікації ризиків. Організував очищення виявлених заражень, перегляд прав доступу, ротацію API-ключів і регулярні перевірки.</p><div class="flow"><b>Концептуальна схема</b><br/>Перелік ресурсів → Сканування → Класифікація → Звіт</div></details><p class="result"><b>Результат. </b>За 3–4 дні перевірено щонайменше 1000 вебресурсів. Це обсяг аудиту, а не кількість очищених сайтів. Остаточне джерело компрометації не встановлено.</p></article><article class="case" data-case="P14"><div class="tag">P14 · Lighthouse · Performance</div><h3>Автоматизована оцінка продуктивності</h3><p>Для великої кількості сайтів потрібен був повторюваний спосіб оцінки продуктивності та контролю результатів оптимізації.</p><details open=""><summary>Мій внесок та реалізація</summary><p>Використовував скрипт пакетного запуску Lighthouse за переліком ресурсів. Результати перевірок застосовував для визначення проблемних сайтів, пріоритизації оптимізації та повторної оцінки.</p><div class="flow"><b>Концептуальна схема</b><br/>Перелік сайтів → Lighthouse → Агрегація → Повторна перевірка</div></details><p class="result"><b>Результат. </b>Частка сайтів у зеленій зоні зросла з 60% до 90%. Це частка ресурсів, а не приріст балу кожного сайту; точні параметри історичних замірів не збережені.</p></article><article class="case" data-case="P13"><div class="tag">P13 · AI coding agents · Git · Testing</div><h3>AI-assisted software engineering</h3><p>В особистому проєкті симуляції потрібно було організувати послідовну розробку складного ПЗ за допомогою AI coding agents.</p><details open=""><summary>Мій внесок та реалізація</summary><p>Формую технічні вимоги, декомпозицію та критерії приймання; підтримую проєктний контекст і документацію. Перевіряю запропоновані зміни, результати тестів і відповідність архітектурі, використовую Git для контролю версій.</p><div class="flow"><b>Концептуальна схема</b><br/>Вимоги → Реалізація з AI → Рев’ю → Тести → Документація</div></details><p class="result"><b>Результат. </b>Проєкт перебуває в активній розробці; реалізовано окремі компоненти симуляції та оптимізації. Це практичний досвід AI-assisted engineering, не комерційна розробка LLM-агентів.</p></article></div></section><section class="content" id="experience"><h2>Професійний досвід</h2><article class="job"><div><b>GOAT</b><p class="muted">04.2026 — дотепер</p></div><div><h3>Technical Integrator</h3><p>API-адаптери, обробка подій, моніторинг, аудит безпеки, успішна міграція production-сервера Keitaro.</p></div></article><article class="job"><div><b>Everest Media</b><p class="muted">02.2025 — 03.2026</p></div><div><h3>Tech Lead / Full-Stack Developer</h3><p>Технічний відділ, KPI, автоматизація масових операцій, стандарти розробки та Lighthouse.</p></div></article><article class="job"><div><b>Gunzilla Games</b><p class="muted">12.2024 — 11.2025</p></div><div><h3>QA Engineer · Part-time</h3><p>Ручне дослідницьке тестування ігрового ПЗ.</p></div></article><article class="job"><div><b>Room15 Digital</b><p class="muted">11.2023 — 07.2024</p></div><div><h3>Frontend Engineer</h3><p>Vue.js, Blade/Laravel, WordPress, OpenCart, API та оптимізація продуктивності.</p></div></article><article class="job"><div><b>PerervaLabs</b><p class="muted">04.2022 — 01.2024</p></div><div><h3>Team Lead Manager · Part-time</h3><p>Керівництво трьома розробниками, Code Review, Git та наставництво.</p></div></article><article class="job"><div><b>NDA Team</b><p class="muted">03.2022 — 10.2023</p></div><div><h3>Frontend Developer</h3><p>HTML/CSS/JS, Vue.js, REST API та підтримка вебпроєктів.</p></div></article><article class="job"><div><b>Avangard Security</b><p class="muted">10.2018 — 04.2020</p></div><div><h3>System Administrator</h3><p>Windows/Linux, мережі, VPN, firewall, моніторинг та підтримка.</p></div></article></section><section class="content" id="skills"><h2>Технічні компетенції</h2><div class="skills"><div class="skill" data-skill="integrations"><h3>Інтеграції та автоматизація</h3><p>REST API, Webhooks, S2S, HTTP/JSON, валідація, дедуплікація, логування, моніторинг.</p></div><div class="skill" data-skill="development"><h3>Розробка</h3><p>PHP, JavaScript, HTML/CSS, Python (скрипти автоматизації); попередній комерційний досвід Vue.js, Blade/Laravel, WordPress, OpenCart.</p></div><div class="skill" data-skill="infrastructure"><h3>Інфраструктура</h3><p>Linux, Windows Server, Git, SSH, Cloudflare, DNS, Keitaro. SQL/MySQL та Docker — базовий рівень.</p></div><div class="skill" data-skill="engineering-processes"><h3>Інженерні процеси</h3><p>AI-assisted development, KPI, Agile, Code Review, ручне тестування, документація.</p></div></div></section><section class="content"><h2>Освіта та мови</h2><p><b>Дніпровський національний університет імені Олеся Гончара</b><br/>Магістр телекомунікацій та радіотехніки (2018–2020). Бакалавр (2014–2018). Аспірантура: навчання завершено, дисертацію не захищено.</p><p>Українська — вільно. Англійська — базова усна комунікація, технічна документація та письмова комунікація з AI-підтримкою.</p><a class="btn" download="" href="documents/CV_UA_PUBLIC.pdf">Завантажити резюме</a></section></main><footer>Богдан Шестаков · Professional Portfolio</footer><script defer src="js/targeting.js"></script></body></html>
+</head>
+<body>
+<a class="skip" href="#main">До основного вмісту</a>
+<header>
+<nav aria-label="Основна навігація">
+<a class="brand" href="#main" aria-label="На початок">BS.</a>
+<div>
+<a href="#cases">Кейси</a>
+<a href="#experience">Досвід</a>
+<a href="#skills">Навички</a>
+<a href="documents/CV_UA_PUBLIC.pdf">CV</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<section class="hero">
+<div class="eyebrow">Engineering / Automation / Integration</div>
+<h1>Богдан Шестаков</h1>
+<p class="role" data-focus-role>Business Automation &amp; Integration Engineer</p>
+<p data-focus-summary>Розробляю внутрішні інструменти, з’єдную системи через API і автоматизую повторювані операції. Беру задачу бізнесу і доводжу її до робочого рішення, яке потім супроводжую.</p>
+<p class="availability">Україна · Віддалена робота</p>
+<div class="actions">
+<a class="btn primary" href="#cases">Переглянути кейси</a>
+<a class="btn" href="documents/CV_UA_PUBLIC.pdf" download>Завантажити CV</a>
+</div>
+</section>
+<section class="content" id="useful">
+<h2>Чим можу бути корисним</h2>
+<ul class="useful"><li data-specialization="u-automate" data-default="true">Автоматизую повторювані перевірки, звіряння даних і масові зміни в коді.</li><li data-specialization="u-integrate" data-default="true">З’єдную форми, облік і зовнішні сервіси через API та webhooks.</li><li data-specialization="u-monitor" data-default="true">Роблю моніторинг заявок, щоб нова проблема не губилась серед уже відомих.</li><li data-specialization="u-tools" data-default="true">Збираю внутрішні інструменти під конкретну операцію команди.</li><li data-specialization="u-quality" data-default="true">Замінюю вибіркову ручну перевірку пакетним контролем якості та безпеки.</li><li data-specialization="u-team" data-default="true">Допомагаю технічній команді працювати за спільними правилами і сам пишу код.</li><li data-specialization="a-ops" hidden>Знімаю ручну рутину там, де одна дія повторюється на багатьох заявках, сайтах або файлах.</li><li data-specialization="a-int" hidden>З’єдную системи, у яких не збігаються поля заявок і статуси.</li><li data-specialization="a-mon" hidden>Автоматично знаходжу проблемні заявки і відрізняю нові від уже відомих.</li><li data-specialization="a-tools" hidden>Роблю адаптери, скрипти і конфігураційні шаблони під конкретну операцію.</li><li data-specialization="a-qa" hidden>Запускаю пакетний аудит безпеки і перевірку Lighthouse замість вибіркового перегляду.</li><li data-specialization="a-proc" hidden>Поєдную розробку з правилами команди: планування, KPI і перевірка якості.</li><li data-specialization="i-sys" hidden>Передаю заявки і статуси між системами з різними контрактами API.</li><li data-specialization="i-data" hidden>Нормалізую поля, перевіряю авторизацію, валідацію і відповіді сервісів.</li><li data-specialization="i-events" hidden>Узгоджую браузерні та серверні події, реалізую механізми дедуплікації та контролю повторного надсилання.</li><li data-specialization="i-diag" hidden>Залишаю логи і журнали відповідей API, за якими можна знайти збій обміну.</li><li data-specialization="i-infra" hidden>Супроводжую Linux, DNS, Cloudflare і production-сервер системи обліку та відстеження подій.</li><li data-specialization="ai-agents" hidden>Керую розробкою з AI coding agents і сам перевіряю результат.</li><li data-specialization="ai-req" hidden>Переводжу задачу у вимоги, межі рішення і критерії приймання.</li><li data-specialization="ai-split" hidden>Ділю роботу на частини, які можна перевірити окремо.</li><li data-specialization="ai-check" hidden>Звіряю зміни з тестами, логами і очікуваною поведінкою.</li><li data-specialization="ai-release" hidden>Доводжу зміну до релізу через Git і автоматизовані перевірки.</li><li data-specialization="l-team" hidden>Організовую роботу технічної команди: план, розподіл задач і контроль.</li><li data-specialization="l-kpi" hidden>Фіксую KPI, стандарти розробки і очікувану якість.</li><li data-specialization="l-review" hidden>Роблю code review і допомагаю розробникам тримати спільний рівень.</li><li data-specialization="l-qa" hidden>Поєдную перевірку роботи з пакетними технічними прогонами.</li><li data-specialization="l-auto" hidden>Автоматизую повторювані інженерні дії: Lighthouse, аудит і масові правки шаблонів.</li><li data-specialization="l-docs" hidden>Готую інструкції і правила, за якими команді простіше підключатися до роботи.</li><li data-specialization="d-stack" hidden>Розробляю на PHP і JavaScript: адаптери, шаблони, форми і клієнтську логіку.</li><li data-specialization="d-components" hidden>Збираю спільні компоненти, щоб не копіювати розмітку.</li><li data-specialization="d-api" hidden>Підключаю зовнішні сервіси через REST API і повертаю статуси.</li><li data-specialization="d-config" hidden>Тримаю конфігурацію продукту, локалі і словників в одному джерелі.</li><li data-specialization="d-i18n" hidden>Розводжу одну структуру сайту на кілька мов і ринків.</li><li data-specialization="d-ui" hidden>Роблю адаптивні інтерфейси і форми.</li><li data-specialization="d-perf" hidden>Оцінюю продуктивність пакетно і за цим обираю, що покращувати.</li><li data-specialization="d-ops" hidden>Супроводжую Linux, DNS і Cloudflare.</li></ul>
+</section>
+<section class="content metrics" id="achievements" aria-label="Досягнення">
+<h2>Досягнення</h2>
+<p data-achievement="security-audit">Аудит безпеки щонайменше 1000 вебресурсів за 3–4 дні.</p><p data-achievement="team-organization">Організація роботи технічного відділу з 9 співробітників.</p><p data-achievement="lighthouse-improvement">Зростання частки сайтів у зеленій зоні Lighthouse з 60% до 90%.</p><p data-achievement="pererva-lead">Керівництво трьома розробниками.</p>
+</section>
+<section class="content" id="cases">
+<h2>Кейси</h2>
+<p class="intro">Коротко — навіщо рішення і як воно працює. Подробиці реалізації відкриваються в картці.</p>
+<div class="cases">
+<article class="case" data-case="P01">
+<p class="tag">Комерційний проєкт · PHP · REST API · Webhooks</p>
+<h3>Інтеграція інформаційних систем</h3>
+<p>Заявки з форм потрапляють у внутрішній облік і зовнішні сервіси, навіть коли поля і статуси там різні. PHP-адаптери нормалізують дані, перевіряють відповіді API і приймають зворотні статуси через webhooks.</p>
+<p class="result">Обмін заявками працює, причину збою видно в логах.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Форми, облік і зовнішні платформи використовували різні поля, ідентифікатори і статуси.</p>
+<p>Розібрав документацію API і зробив PHP-адаптери: зіставлення полів, авторизація, HTTP/JSON, перевірка обов’язкових даних і відповідей. Для зворотного обміну налаштував webhooks, відповідність статусів, логування і захист від повторного надсилання.</p>
+
+<p class="flow">Концептуальна схема: вхідні дані → валідація → API-адаптер → зовнішній сервіс → статус</p>
+<p>Це набір окремих адаптерів, а не єдина інтеграційна платформа.</p>
+</details>
+</article>
+<article class="case" data-case="P03">
+<p class="tag">Комерційний проєкт · API · Telegram</p>
+<h3>Моніторинг операційних винятків</h3>
+<p>Інструмент сам знаходить проблемні заявки між системами. Він зіставляє ідентифікатори і не створює нове сповіщення про випадок, який уже відомий.</p>
+<p class="result">Інструмент зроблено і він працює в регулярних перевірках.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Проблемні заявки доводилося звіряти між системами вручну.</p>
+<p>Зробив інструмент, який бере записи через API, відбирає кандидатів і зіставляє їх за ідентифікаторами. Стан попередньої перевірки відділяє нове від уже відомого. Є сповіщення в Telegram і діагностичні логи.</p>
+
+<p class="flow">Концептуальна схема: API → фільтрація → зіставлення → контроль стану → сповіщення</p>
+
+</details>
+</article>
+<article class="case" data-case="P04">
+<p class="tag">Комерційний проєкт · KPI · Agile</p>
+<h3>Організація технічного відділу</h3>
+<p>Зібрав технічний відділ навколо спільних правил: планування, KPI, перевірка якості і бібліотека компонентів. Сам брав участь у розробці.</p>
+<p class="result">У відділі працювало 9 людей.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Команді бракувало спільних правил і зрозумілого контролю задач.</p>
+<p>Організував планування і розподіл задач, KPI і перевірку якості. Зібрав бібліотеку компонентів, стандарти розробки, технічні інструкції і правила кібербезпеки. Для оцінки сайтів використовував пакетний Lighthouse.</p>
+
+<p class="flow">Концептуальна схема: задача → розробка → перевірка → зворотний зв’язок</p>
+
+</details>
+</article>
+<article class="case" data-case="P02">
+<p class="tag">Комерційний проєкт · Python · Linux</p>
+<h3>Автоматизація аудиту безпеки</h3>
+<p>Коли зараження торкнулося багатьох сайтів, перевірку зробив пакетно. Python-скрипти шукають шкідливий код і підозрілі зовнішні підключення.</p>
+<p class="result">За 3–4 дні перевірено щонайменше 1000 вебресурсів.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Масове зараження вимагало переглянути багато сайтів, а не розбирати кожен лише вручну.</p>
+<p>Зробив інструменти пакетного сканування, аналізу підключень у різних користувацьких контекстах і класифікації ризиків. Організував очищення знайдених заражень, перегляд прав доступу, ротацію ключів і регулярні перевірки.</p>
+
+<p class="flow">Концептуальна схема: перелік ресурсів → сканування → класифікація → звіт</p>
+<p>Це обсяг аудиту, а не кількість очищених сайтів.</p>
+</details>
+</article>
+<article class="case" data-case="P14">
+<p class="tag">Комерційний проєкт · Lighthouse</p>
+<h3>Автоматизована оцінка продуктивності</h3>
+<p>Для великої групи сайтів запустив однакову перевірку Lighthouse і за її результатами вирішував, що оптимізувати далі.</p>
+<p class="result">Частка сайтів у зеленій зоні Lighthouse зросла з 60% до 90%.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Разові ручні перегляди не давали однакової оцінки для багатьох сайтів.</p>
+<p>Застосував скрипт пакетного запуску Lighthouse за переліком ресурсів. За результатами визначав проблемні сайти, пріоритет оптимізації і привід для повторної перевірки.</p>
+
+<p class="flow">Концептуальна схема: перелік сайтів → Lighthouse → агрегація → повторна перевірка</p>
+<p>Це частка сайтів у зеленій зоні, а не приріст балу кожного сайту.</p>
+</details>
+</article>
+<article class="case" data-case="P05">
+<p class="tag">Комерційний проєкт · Серверні API передачі подій · зовнішні API обробки подій</p>
+<h3>Серверна передача подій і дедуплікація</h3>
+<p>Браузерні та серверні події зводжу до одного ідентифікатора. Серверна дедуплікація і журнал відповідей API показують, що саме відправлено і чи не пішла подія вдруге.</p>
+<p class="result">Модулі передачі подій реалізовано, API повертає успішні відповіді.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Події браузера і сервера розходились, а повторне надсилання спотворювало статистику.</p>
+<p>Зібрав єдиний ідентифікатор події, карту статусів, серверну дедуплікацію, обробники подій і постбеків та журнали відповідей API. Окремо розвів події різних етапів і джерел.</p>
+
+<p class="flow">Концептуальна схема: подія браузера і серверна подія → спільний ідентифікатор → карта статусів → серверна перевірка повтору → журнал відповіді API</p>
+<p>Зниження розбіжностей статистики не вимірювалося.</p>
+</details>
+</article>
+<article class="case" data-case="P06">
+<p class="tag">Комерційний проєкт · PHP · JavaScript</p>
+<h3>Конфігураційні вебшаблони</h3>
+<p>Багатомовний сайт збирається з одного опису: продукт, локаль, спільні блоки і словники. Нова адаптація не починається з копії всієї сторінки.</p>
+<p class="result">Шаблони зроблено і використано в кількох адаптаціях.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Багатомовні сайти і форми дублювали розмітку, тексти і службові блоки.</p>
+<p>Зібрав конфігурацію продукту і локалі, спільні компоненти, словники і режими відображення.</p>
+
+<p class="flow">Концептуальна схема: одне джерело конфігурації → спільні компоненти і словники → адаптація під ринок</p>
+<p>Підтверджено кілька адаптацій. Готовність кожної форми і кожного webhook окремо не узагальнюю.</p>
+</details>
+</article>
+<article class="case" data-case="P17">
+<p class="tag">Комерційний проєкт · Python</p>
+<h3>Масове редагування шаблонного коду</h3>
+<p>Однакові ділянки шаблонного коду змінював Python-скриптом, а не правкою кожного файлу вручну.</p>
+<p class="result">Скрипти використовувались у комерційній розробці Everest Media.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Одна шаблонна зміна повторювалася на багатьох файлах.</p>
+<p>У ролі Tech Lead / Full-Stack Developer зробив Python-скрипти для такого редагування.</p>
+<p>Скрипти вносять узгоджену зміну в шаблонні ділянки набору файлів.</p>
+
+
+</details>
+</article>
+<article class="case" data-case="P11">
+<p class="tag">Комерційний проєкт · Linux · SSH · DNS · Cloudflare</p>
+<h3>Міграція production-сервера</h3>
+<p>Переніс production-сервер системи обліку та відстеження подій. Після переносу перевірив дані, доступи і роботу сервісів.</p>
+<p class="result">Міграцію завершено, сервер працює.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Production-інфраструктуру потрібно було перевірити і перенести.</p>
+<p>Працював з Linux і SSH, PHP CLI, логами, правами доступу, Cloudflare і DNS.</p>
+
+<p class="flow">Концептуальна схема: аудит → план переносу → перевірка сервісів → робочий сервер</p>
+<p>Тривалість простою окремо не фіксував. Постійні правила аудиту системи не впроваджував.</p>
+</details>
+</article>
+<article class="case" data-case="P07">
+<p class="tag">Додатковий матеріал · PowerShell</p>
+<h3>Збір аналітики через API</h3>
+<p>Скрипт забирає аналітику відеоплатформи за вибраний період: ідентифікатор плеєра, тривалість, часовий пояс і фільтри подій.</p>
+<p class="result">Інструмент зроблено. Зараз він не використовується.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Аналітику відео за період потрібно було збирати через API.</p>
+<p>Зробив скрипт запитів і обробки відповіді.</p>
+<p>Запит за періодом і параметрами матеріалу повертає набір подій.</p>
+
+<p>Інструмент реалізовано, зараз він не використовується.</p>
+</details>
+</article>
+<article class="case" data-case="P15">
+<p class="tag">Додатковий матеріал · SQLite · PHP · CLI</p>
+<h3>Централізоване зберігання API-токенів</h3>
+<p>Тестова інтеграція зберігає API-токени в одному місці. PHP-компоненти і CLI керують доступом, а не роздають секрет по місцях виклику.</p>
+<p class="result">Тестова інтеграція працює. Це ще не промислове впровадження.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Кільком компонентам потрібен керований доступ до токенів.</p>
+<p>Зібрав тестовий контур сховища, PHP-компоненти, CLI управління і розмежування доступу.</p>
+
+<p class="flow">Концептуальна схема: сховище → PHP-компоненти → CLI → перевірка доступу</p>
+<p>Це тестова інтеграція, не промислове впровадження.</p>
+</details>
+</article>
+<article class="case" data-case="P08">
+<p class="tag">Додатковий матеріал · Node.js · FFmpeg · HLS</p>
+<h3>Інструменти обробки відео</h3>
+<p>Зробив конвертер відео в HLS і плеєр: відновлення перегляду, вибір якості і адаптивний інтерфейс.</p>
+<p class="result">Конвертер і плеєр працюють.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Потрібно було мати власну підготовку і відтворення відео.</p>
+<p>Реалізував HLS-конвертер на Node.js і FFmpeg та HLS-плеєр з підтримкою MP4/HLS.</p>
+<p>Конвертер і плеєр працюють як окремі інструменти. Об’єктне сховище, API, сховище аналітики, панель і завантажувач лише спроєктовані.</p>
+
+<p>Хмарна відеоплатформа не зібрана.</p>
+</details>
+</article>
+<article class="case" data-case="P09">
+<p class="tag">Додатковий матеріал · JavaScript</p>
+<h3>Валідація телефонних форм</h3>
+<p>Телефонні форми для різних країн зібрав однаково: локальні повідомлення і захист від повторної ініціалізації. Введене значення скрипт не переписує.</p>
+<p class="result">Кілька варіантів форм адаптовано.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Форми телефону для різних країн потрібно було вести однаково.</p>
+<p>Адаптував кілька форм: фіксоване гео, локалізовані повідомлення і захист від повторної ініціалізації.</p>
+
+<p class="flow">Концептуальна схема: введення → клієнтська валідація → локалізоване повідомлення</p>
+<p>Клієнтська валідація не гарантує коректність номера.</p>
+</details>
+</article>
+<article class="case" data-case="P12">
+<p class="tag">Додатковий матеріал · Документація</p>
+<h3>Чернетки технічного онбордингу</h3>
+<p>Підготував чернетки інструкцій для нових людей у команді: шлях від доступів до робочого URL, зони відповідальності і критерії приймання.</p>
+<p class="result">Це підготовлені чернетки. Впровадження не підтверджено.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Повторювані питання при підключенні співробітників потребували спільної інструкції.</p>
+<p>Підготував чернетки схеми потоку, інструкції і матриці відповідальності.</p>
+<p>Матеріал описує шлях нового співробітника, але не замінює впроваджений процес.</p>
+
+<p>Впровадження і виміряний ефект не підтверджені.</p>
+</details>
+</article>
+<article class="case" data-case="P13">
+<p class="tag">Особистий проєкт · AI coding agents · Git · Testing</p>
+<h3>AI-assisted software engineering</h3>
+<p>В особистому проєкті симуляції веду розробку з AI coding agents. Сам ставлю вимоги, ділю задачу, перевіряю тести і фіксую зміни в Git.</p>
+<p class="result">Проєкт триває. Зроблено окремі частини симуляції та оптимізації.</p>
+
+<details>
+<summary>Як це зроблено</summary>
+<p>Складну розробку потрібно було вести кроками і перевіряти кожен крок.</p>
+<p>Формую технічні вимоги, декомпозицію і критерії приймання. Перевіряю запропоновані зміни, результати тестів і відповідність очікуваній поведінці.</p>
+
+<p class="flow">Концептуальна схема: вимоги → реалізація з AI → рев’ю → тести → документація</p>
+<p>Це особистий проєкт, який ще в роботі.</p>
+</details>
+</article>
+<article class="case" data-case="P16">
+<p class="tag">Особистий проєкт · Статичний сайт · Git · AI coding agents</p>
+<h3>Targeted Portfolio</h3>
+<p>Особистий сайт-портфоліо показує один досвід у різних акцентах. Сторінка статична: JavaScript змінює акцент лише за параметром focus, без JavaScript лишається повна версія.</p>
+<p class="result">Проєкт опубліковано. Репозиторій і сайт відкриті.</p>
+<p class="links"><a href="https://github.com/Unlim12/engineering">Репозиторій</a><a href="https://unlim12.github.io/engineering/">Сайт</a></p>
+<details>
+<summary>Як це зроблено</summary>
+<p>Потрібно було показати той самий досвід під різні ролі і не втратити універсальну сторінку.</p>
+<p>Розіклав задачу, провів рев’ю структури, зафіксував критерії приймання і вів реліз через Git. Розробкою керував за допомогою AI coding agents і перевіряв результат.</p>
+
+<p class="flow">Концептуальна схема: вимоги → реалізація з AI → рев’ю → автоматизовані перевірки → публікація</p>
+<p>Це особистий інженерний проєкт. На опублікованій сторінці мобільний Lighthouse: універсальний варіант 100/100/100/100, акцент automation 99/100/100/100 через CLS 0.064.</p>
+</details>
+</article>
+</div>
+</section>
+<section class="content" id="experience">
+<h2>Досвід</h2>
+<article class="job">
+<div><h3>Technical Integrator</h3><p class="muted">04.2026 — дотепер</p></div>
+<div><p>GOAT</p><p>Розробляю PHP-адаптери і серверну передачу подій, автоматизую моніторинг заявок і супроводжую серверну інфраструктуру.</p>
+<details><summary>Докладніше</summary><ul><li>REST API, webhooks і S2S: нормалізація даних, авторизація, валідація, логування і обробка помилок.</li><li>Серверні API передачі подій і зовнішні API обробки подій: спільний ідентифікатор, карта статусів, дедуплікація і захист від повторного надсилання.</li><li>Моніторинг заявок зроблено і використовується регулярно. Конфігураційні багатомовні шаблони зібрано зі спільних компонентів.</li><li>Пакетний аудит безпеки розподілених вебресурсів. Міграцію production-сервера системи обліку та відстеження подій завершено, сервер працює.</li></ul><p data-experience-note="automation" hidden>У цій ролі зібрані моніторинг заявок, шаблони, пакетний аудит і міграція сервера системи обліку подій.</p><p data-experience-note="integration" hidden>Узгоджую браузерні та серверні події, реалізую механізми дедуплікації та контролю повторного надсилання.</p><p data-experience-note="development" hidden>Поточна розробка тут — PHP, JavaScript, конфігурація шаблонів і супровід Linux, DNS та Cloudflare.</p><p data-experience-note="leadership" hidden>Окрім інтеграцій, супроводжую інфраструктуру і доводжу зміни до робочого стану.</p><p data-experience-note="ai" hidden>Комерційна робота тут — інтеграції і автоматизація. AI coding agents належать до окремих особистих проєктів.</p></details>
+</div>
+</article>
+<article class="job">
+<div><h3>Tech Lead / Full-Stack Developer</h3><p class="muted">02.2025 — 03.2026</p></div>
+<div><p>Everest Media</p><p>Керував технічним відділом із 9 людей і сам розробляв: PHP, JavaScript, бібліотека компонентів і Python-скрипти для шаблонного коду.</p>
+<details><summary>Докладніше</summary><ul><li>Планування, KPI, стандарти розробки, документація і контроль якості.</li><li>Бібліотека повторно використовуваних компонентів і внутрішні правила кібербезпеки.</li><li>Python-скрипти масово редагували шаблонні ділянки коду.</li><li>Пакетний Lighthouse показав зростання частки зеленої зони з 60% до 90%.</li></ul><p data-experience-note="automation" hidden>Тут автоматизація — це пакетний Lighthouse і Python-скрипти для шаблонного коду.</p><p data-experience-note="leadership" hidden>Основний керівний досвід: відділ із 9 людей, KPI, стандарти і перевірка якості.</p><p data-experience-note="development" hidden>Розробка на PHP і JavaScript плюс бібліотека компонентів.</p><p data-experience-note="ai" hidden>Це комерційна розробка і керування командою, окремо від особистих проєктів з AI coding agents.</p></details>
+</div>
+</article>
+<article class="job">
+<div><h3>QA Engineer</h3><p class="muted">12.2024 — 11.2025</p></div>
+<div><p>Gunzilla Games · Part-time</p><p>Виконував ручне дослідницьке тестування ігрового програмного забезпечення.</p>
+<details><summary>Докладніше</summary><ul><li>Перевіряв ігрові сценарії, шукав дефекти і відтворював некоректну поведінку.</li></ul></details>
+</div>
+</article>
+<article class="job">
+<div><h3>Frontend Engineer</h3><p class="muted">11.2023 — 07.2024</p></div>
+<div><p>Room15 Digital</p><p>Розробляв інтерфейси і підключення API. Vue.js, Blade/Laravel, WordPress і OpenCart — попередній комерційний досвід.</p>
+<details><summary>Докладніше</summary><ul><li>Теми і плагіни, API фінансових даних, базова серверна логіка PHP, оптимізація продуктивності.</li></ul><p data-experience-note="development" hidden>Це попередній фронтенд-досвід. Поточна розробка тримається на PHP і JavaScript.</p></details>
+</div>
+</article>
+<article class="job">
+<div><h3>Team Lead Manager</h3><p class="muted">04.2022 — 01.2024</p></div>
+<div><p>PerervaLabs · Part-time</p><p>Керував трьома розробниками: план, строки, якість, code review і наставництво.</p>
+<details><summary>Докладніше</summary><ul><li>Команда працювала з Vue.js, WordPress, OpenCart і Git.</li></ul><p data-experience-note="leadership" hidden>Окремий від Everest досвід керівництва: три розробники, code review і наставництво.</p></details>
+</div>
+</article>
+<article class="job">
+<div><h3>Frontend Developer</h3><p class="muted">03.2022 — 10.2023</p></div>
+<div><p>NDA Team</p><p>Розробляв і супроводжував вебпроєкти на HTML, CSS, JavaScript, Vue.js і REST API.</p>
+<details><summary>Докладніше</summary><ul><li>Адаптивні інтерфейси, клієнтська логіка і підтримка вебпроєктів.</li></ul><p data-experience-note="development" hidden>Попередній досвід Vue.js і REST API, не поточний основний стек.</p></details>
+</div>
+</article>
+<article class="job">
+<div><h3>System Administrator</h3><p class="muted">10.2018 — 04.2020</p></div>
+<div><p>Avangard Security</p><p>Супроводжував Windows і Linux, мережі, VPN, firewall і моніторинг, підтримував користувачів.</p>
+<details><summary>Докладніше</summary><ul><li>Резервне копіювання, контроль доступу і діагностика інцидентів.</li></ul></details>
+</div>
+</article>
+</section>
+<section class="content" id="skills">
+<h2>Компетенції</h2>
+<div class="skills">
+<article class="skill" data-skill="integrations"><h3>Інтеграції</h3><p>PHP, REST API, HTTP/JSON, webhooks, S2S, зіставлення полів, авторизація, валідація, нормалізація даних. Серверні API передачі подій і зовнішні API обробки подій.</p></article><article class="skill" data-skill="automation"><h3>Автоматизація</h3><p>Python для пакетних перевірок і масового редагування шаблонного коду. Захист від повторного надсилання заявок і подій.</p></article><article class="skill" data-skill="monitoring"><h3>Моніторинг і дані</h3><p>API-запити, зіставлення ідентифікаторів, збереження стану перевірки, логування, Telegram. PowerShell для збору аналітики відеоплатформи: інструмент зроблено і зараз не використовується.</p></article><article class="skill" data-skill="development"><h3>Розробка</h3><p>PHP, JavaScript, HTML/CSS, конфігурація продукту і локалі, словники, спільні компоненти. Vue.js, Blade/Laravel, WordPress і OpenCart — попередній досвід.</p></article><article class="skill" data-skill="quality"><h3>Контроль якості</h3><p>Пакетне сканування на Python і Linux. Пакетний Lighthouse. Ручне дослідницьке тестування ігрового ПЗ.</p></article><article class="skill" data-skill="infrastructure"><h3>Інфраструктура</h3><p>Linux, SSH, DNS, Cloudflare, Git і система обліку та відстеження подій. SQL/MySQL і Docker — базовий рівень.</p></article><article class="skill" data-skill="engineering-processes"><h3>Процеси в команді</h3><p>Планування, KPI, Agile, code review, технічна документація, наставництво.</p></article><article class="skill" data-skill="ai-engineering"><h3>AI-assisted engineering</h3><p>AI coding agents для декомпозиції, вимог, критеріїв приймання, рев’ю і релізу. Додатковий спосіб інженерної роботи.</p></article>
+</div>
+</section>
+</main>
+<footer>
+<p>Богдан Шестаков · Україна · Віддалена робота · <a href="documents/CV_UA_PUBLIC.pdf">CV</a></p>
+</footer>
+<script defer src="js/targeting.js"></script>
+</body>
+</html>
