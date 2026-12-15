@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "content", "catalog.json"), "utf8"));
+const profileIds = ["automation", "integration", "leadership", "development", "ai"];
 
 const kinds = {
   commercial: "Комерційний проєкт",
@@ -49,9 +50,53 @@ if (catalog.caseOrder.includes("P10")) throw new Error("P10 is not public");
 
 const skillIds = catalog.skills.map((item) => item.id);
 const achievementIds = catalog.achievements.map((item) => item.id);
-const specializationIds = catalog.specializations.map((item) => item.id);
+const presentation = catalog.presentation;
+if (!presentation || presentation.maxMain !== 6) throw new Error("Presentation model is incomplete");
+
+function groupsOf(sources) {
+  const groups = [];
+  for (const id of sources) {
+    const item = specializations.get(id);
+    if (!item || !item.group || !item.title || !item.text) throw new Error("Specialization " + id);
+    if (!groups.includes(item.group)) groups.push(item.group);
+  }
+  if (!groups.length) throw new Error("Card without a group");
+  return groups;
+}
+
+function cardFromSources(sources, options) {
+  const groups = groupsOf(sources);
+  const lead = sources[0];
+  const merged = sources.length > 1 ? presentation.mergedCards[lead] : null;
+  if (sources.length > 1 && !merged && !options.combo) throw new Error("Missing merged card " + lead);
+  const content = options.combo || merged || specializations.get(lead);
+  return {
+    id: options.id || lead,
+    group: groups[0],
+    groups,
+    sources,
+    title: content.title,
+    text: content.text,
+    universal: Boolean(options.universal),
+  };
+}
+
+const cards = [];
+const seenCardIds = new Set();
+
+function addCard(card) {
+  if (seenCardIds.has(card.id)) throw new Error("Duplicate card " + card.id);
+  seenCardIds.add(card.id);
+  cards.push(card);
+  return card.id;
+}
+
+for (const sources of presentation.profileCards.universal) {
+  addCard(cardFromSources(sources, { universal: true }));
+}
 
 const profiles = catalog.profiles.map((profile) => {
+  if (!profileIds.includes(profile.id)) throw new Error("Unknown profile " + profile.id);
   for (const id of profile.skillOrder) {
     if (!skillIds.includes(id)) throw new Error(profile.id + " skill " + id);
   }
@@ -60,8 +105,10 @@ const profiles = catalog.profiles.map((profile) => {
     if (!achievementIds.includes(id)) throw new Error(profile.id + " achievement " + id);
   }
   if (new Set(profile.achievementOrder).size !== achievementIds.length) throw new Error(profile.id + " achievements");
-  for (const id of profile.specializationIds) {
-    if (!specializationIds.includes(id)) throw new Error(profile.id + " specialization " + id);
+  const cardIds = presentation.profileCards[profile.id].map((sources) => addCard(cardFromSources(sources, {})));
+  const covered = presentation.profileCards[profile.id].flat();
+  if (covered.length !== profile.specializationIds.length || !covered.every((id) => profile.specializationIds.includes(id))) {
+    throw new Error(profile.id + " cards do not cover its specializations");
   }
   return {
     id: profile.id,
@@ -71,12 +118,48 @@ const profiles = catalog.profiles.map((profile) => {
     caseOrder: fullOrder(profile.casePriority, catalog.caseOrder),
     skillOrder: profile.skillOrder,
     achievementOrder: profile.achievementOrder,
-    specializationOrder: profile.specializationIds,
+    specializationOrder: cardIds,
   };
 });
 
+if (profiles.map((profile) => profile.id).join() !== profileIds.join()) throw new Error("Profile order");
+
+for (const combo of presentation.comboCards) {
+  addCard(cardFromSources(combo.sources, { id: combo.id, combo }));
+}
+
+const cardIds = cards.map((card) => card.id);
+const knownCards = new Set(cardIds);
+for (const combination of presentation.combinations) {
+  const used = new Set();
+  for (const id of [...combination.main, ...combination.extra]) {
+    if (!knownCards.has(id) || used.has(id)) throw new Error("Combination card " + id);
+    used.add(id);
+  }
+  if (combination.main.length > presentation.maxMain) throw new Error("Combination is too long");
+}
+
+const coveredSources = new Set(cards.flatMap((card) => card.sources));
+for (const item of catalog.specializations) {
+  if (!coveredSources.has(item.id)) throw new Error("Unrepresented specialization " + item.id);
+}
+
+const experienceDetails = {};
+for (const job of catalog.experience) {
+  if (!job.themes) continue;
+  const ids = job.themes.map((theme) => theme.id);
+  if (new Set(ids).size !== ids.length) throw new Error("Theme ids " + job.id);
+  for (const id of profileIds) {
+    const order = job.themeOrder && job.themeOrder[id];
+    if (!order || order.length !== ids.length || !ids.every((themeId) => order.includes(themeId))) {
+      throw new Error("Theme order " + job.id + " " + id);
+    }
+  }
+  experienceDetails[job.id] = { ids, order: job.themeOrder };
+}
+
 const focus = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   weighting: {
     primaryProfileCoefficient: 2,
     additionalProfileCoefficient: 1,
@@ -86,8 +169,14 @@ const focus = {
     cases: catalog.caseOrder,
     skills: skillIds,
     achievements: achievementIds,
-    specializations: specializationIds,
+    specializations: cardIds,
   },
+  presentation: {
+    maxMain: presentation.maxMain,
+    cards: cards.map((card) => ({ id: card.id, group: card.group, groups: card.groups, sources: card.sources })),
+    combinations: presentation.combinations,
+  },
+  experienceDetails,
   profiles,
 };
 
@@ -119,25 +208,29 @@ ${limit}
 }
 
 function jobArticle(job) {
-  const bullets = job.bullets.map((bullet) => `<li>${esc(bullet)}</li>`).join("");
-  const notes = Object.entries(job.notes)
-    .map(([profile, text]) => `<p data-experience-note="${esc(profile)}" hidden>${esc(text)}</p>`)
-    .join("");
+  const body = job.themes
+    ? `<div data-job-details="${esc(job.id)}">${job.themes
+        .map(
+          (theme) =>
+            `<section class="job-theme" data-detail="${esc(theme.id)}"><h4>${esc(theme.title)}</h4><p>${esc(theme.text)}</p></section>`,
+        )
+        .join("")}</div>`
+    : (job.bullets || []).map((bullet) => `<p>${esc(bullet)}</p>`).join("");
   return `<article class="job">
 <div><h3>${esc(job.role)}</h3><p class="muted">${esc(job.period)}</p></div>
 <div><p>${esc(job.employer)}</p><p>${esc(job.summary)}</p>
-<details><summary>Докладніше</summary><ul>${bullets}</ul>${notes}</details>
+<details><summary>Докладніше</summary>${body}</details>
 </div>
 </article>`;
 }
 
-const usefulItems = catalog.specializations
-  .map((item) => {
-    const hidden = item.default ? "" : " hidden";
-    const marker = item.default ? ' data-default="true"' : "";
-    return `<li data-specialization="${esc(item.id)}"${marker}${hidden}>${esc(item.text)}</li>`;
+const usefulItems = cards
+  .map((card) => {
+    const hidden = card.universal ? "" : " hidden";
+    const marker = card.universal ? ' data-default="true"' : "";
+    return `<article class="useful-card" data-specialization="${esc(card.id)}" data-group="${esc(card.group)}" data-groups="${esc(card.groups.join(" "))}" data-sources="${esc(card.sources.join(" "))}"${marker}${hidden}><h3>${esc(card.title)}</h3><p>${esc(card.text)}</p></article>`;
   })
-  .join("");
+  .join("\n");
 
 const achievementItems = catalog.achievements
   .map((item) => `<p data-achievement="${esc(item.id)}">${esc(item.text)}</p>`)
@@ -147,7 +240,7 @@ const skillItems = catalog.skills
   .map((item) => `<article class="skill" data-skill="${esc(item.id)}"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></article>`)
   .join("");
 
-const description = "Богдан Шестаков розробляє внутрішні інструменти, з’єднує системи через API і автоматизує повторювані операції.";
+const description = catalog.universal.summary;
 
 const html = `<!DOCTYPE html>
 <html lang="uk">
@@ -193,7 +286,10 @@ const html = `<!DOCTYPE html>
 </section>
 <section class="content" id="useful">
 <h2>Чим можу бути корисним</h2>
-<ul class="useful">${usefulItems}</ul>
+<div class="useful-grid">
+${usefulItems}
+<p class="useful-more" hidden>Інші напрями</p>
+</div>
 </section>
 <section class="content metrics" id="achievements" aria-label="Досягнення">
 <h2>Досягнення</h2>

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "weighting": {
     "primaryProfileCoefficient": 2,
     "additionalProfileCoefficient": 1,
@@ -54,37 +54,450 @@
       "a-qa",
       "a-proc",
       "i-sys",
-      "i-data",
       "i-events",
       "i-diag",
       "i-infra",
-      "ai-agents",
-      "ai-req",
-      "ai-split",
-      "ai-check",
-      "ai-release",
       "l-team",
-      "l-kpi",
-      "l-review",
       "l-qa",
       "l-auto",
       "l-docs",
       "d-stack",
       "d-components",
       "d-api",
-      "d-config",
-      "d-i18n",
-      "d-ui",
       "d-perf",
-      "d-ops"
+      "d-ops",
+      "ai-agents",
+      "ai-check",
+      "ai-release",
+      "combo-automation-ai-quality",
+      "combo-automation-ai-ai"
     ]
+  },
+  "presentation": {
+    "maxMain": 6,
+    "cards": [
+      {
+        "id": "u-automate",
+        "group": "automation",
+        "groups": [
+          "automation"
+        ],
+        "sources": [
+          "u-automate"
+        ]
+      },
+      {
+        "id": "u-integrate",
+        "group": "integration",
+        "groups": [
+          "integration"
+        ],
+        "sources": [
+          "u-integrate"
+        ]
+      },
+      {
+        "id": "u-monitor",
+        "group": "monitoring",
+        "groups": [
+          "monitoring"
+        ],
+        "sources": [
+          "u-monitor"
+        ]
+      },
+      {
+        "id": "u-tools",
+        "group": "tools",
+        "groups": [
+          "tools"
+        ],
+        "sources": [
+          "u-tools"
+        ]
+      },
+      {
+        "id": "u-quality",
+        "group": "quality",
+        "groups": [
+          "quality"
+        ],
+        "sources": [
+          "u-quality"
+        ]
+      },
+      {
+        "id": "u-team",
+        "group": "team",
+        "groups": [
+          "team"
+        ],
+        "sources": [
+          "u-team"
+        ]
+      },
+      {
+        "id": "a-ops",
+        "group": "automation",
+        "groups": [
+          "automation"
+        ],
+        "sources": [
+          "a-ops"
+        ]
+      },
+      {
+        "id": "a-int",
+        "group": "integration",
+        "groups": [
+          "integration"
+        ],
+        "sources": [
+          "a-int"
+        ]
+      },
+      {
+        "id": "a-mon",
+        "group": "monitoring",
+        "groups": [
+          "monitoring"
+        ],
+        "sources": [
+          "a-mon"
+        ]
+      },
+      {
+        "id": "a-tools",
+        "group": "tools",
+        "groups": [
+          "tools"
+        ],
+        "sources": [
+          "a-tools"
+        ]
+      },
+      {
+        "id": "a-qa",
+        "group": "quality",
+        "groups": [
+          "quality"
+        ],
+        "sources": [
+          "a-qa"
+        ]
+      },
+      {
+        "id": "a-proc",
+        "group": "team",
+        "groups": [
+          "team"
+        ],
+        "sources": [
+          "a-proc"
+        ]
+      },
+      {
+        "id": "i-sys",
+        "group": "integration",
+        "groups": [
+          "integration"
+        ],
+        "sources": [
+          "i-sys",
+          "i-data"
+        ]
+      },
+      {
+        "id": "i-events",
+        "group": "events",
+        "groups": [
+          "events"
+        ],
+        "sources": [
+          "i-events"
+        ]
+      },
+      {
+        "id": "i-diag",
+        "group": "monitoring",
+        "groups": [
+          "monitoring"
+        ],
+        "sources": [
+          "i-diag"
+        ]
+      },
+      {
+        "id": "i-infra",
+        "group": "infrastructure",
+        "groups": [
+          "infrastructure"
+        ],
+        "sources": [
+          "i-infra"
+        ]
+      },
+      {
+        "id": "l-team",
+        "group": "team",
+        "groups": [
+          "team"
+        ],
+        "sources": [
+          "l-team",
+          "l-kpi",
+          "l-review"
+        ]
+      },
+      {
+        "id": "l-qa",
+        "group": "quality",
+        "groups": [
+          "quality"
+        ],
+        "sources": [
+          "l-qa"
+        ]
+      },
+      {
+        "id": "l-auto",
+        "group": "automation",
+        "groups": [
+          "automation"
+        ],
+        "sources": [
+          "l-auto"
+        ]
+      },
+      {
+        "id": "l-docs",
+        "group": "documentation",
+        "groups": [
+          "documentation"
+        ],
+        "sources": [
+          "l-docs"
+        ]
+      },
+      {
+        "id": "d-stack",
+        "group": "development",
+        "groups": [
+          "development"
+        ],
+        "sources": [
+          "d-stack",
+          "d-ui"
+        ]
+      },
+      {
+        "id": "d-components",
+        "group": "tools",
+        "groups": [
+          "tools"
+        ],
+        "sources": [
+          "d-components",
+          "d-config",
+          "d-i18n"
+        ]
+      },
+      {
+        "id": "d-api",
+        "group": "integration",
+        "groups": [
+          "integration"
+        ],
+        "sources": [
+          "d-api"
+        ]
+      },
+      {
+        "id": "d-perf",
+        "group": "quality",
+        "groups": [
+          "quality"
+        ],
+        "sources": [
+          "d-perf"
+        ]
+      },
+      {
+        "id": "d-ops",
+        "group": "infrastructure",
+        "groups": [
+          "infrastructure"
+        ],
+        "sources": [
+          "d-ops"
+        ]
+      },
+      {
+        "id": "ai-agents",
+        "group": "ai",
+        "groups": [
+          "ai"
+        ],
+        "sources": [
+          "ai-agents",
+          "ai-req",
+          "ai-split"
+        ]
+      },
+      {
+        "id": "ai-check",
+        "group": "quality",
+        "groups": [
+          "quality"
+        ],
+        "sources": [
+          "ai-check"
+        ]
+      },
+      {
+        "id": "ai-release",
+        "group": "release",
+        "groups": [
+          "release"
+        ],
+        "sources": [
+          "ai-release"
+        ]
+      },
+      {
+        "id": "combo-automation-ai-quality",
+        "group": "quality",
+        "groups": [
+          "quality"
+        ],
+        "sources": [
+          "a-qa",
+          "ai-check"
+        ]
+      },
+      {
+        "id": "combo-automation-ai-ai",
+        "group": "ai",
+        "groups": [
+          "ai",
+          "release"
+        ],
+        "sources": [
+          "ai-agents",
+          "ai-req",
+          "ai-split",
+          "ai-release"
+        ]
+      }
+    ],
+    "combinations": [
+      {
+        "focus": [
+          "automation",
+          "ai"
+        ],
+        "main": [
+          "a-ops",
+          "a-int",
+          "a-mon",
+          "a-tools",
+          "combo-automation-ai-quality",
+          "combo-automation-ai-ai"
+        ],
+        "extra": [
+          "a-proc"
+        ]
+      }
+    ]
+  },
+  "experienceDetails": {
+    "goat": {
+      "ids": [
+        "integrations",
+        "monitoring",
+        "development",
+        "infrastructure"
+      ],
+      "order": {
+        "automation": [
+          "monitoring",
+          "integrations",
+          "development",
+          "infrastructure"
+        ],
+        "integration": [
+          "integrations",
+          "monitoring",
+          "infrastructure",
+          "development"
+        ],
+        "leadership": [
+          "infrastructure",
+          "monitoring",
+          "integrations",
+          "development"
+        ],
+        "development": [
+          "development",
+          "integrations",
+          "monitoring",
+          "infrastructure"
+        ],
+        "ai": [
+          "monitoring",
+          "integrations",
+          "development",
+          "infrastructure"
+        ]
+      }
+    },
+    "everest": {
+      "ids": [
+        "team",
+        "development",
+        "automation",
+        "security"
+      ],
+      "order": {
+        "automation": [
+          "automation",
+          "security",
+          "development",
+          "team"
+        ],
+        "integration": [
+          "development",
+          "automation",
+          "security",
+          "team"
+        ],
+        "leadership": [
+          "team",
+          "security",
+          "automation",
+          "development"
+        ],
+        "development": [
+          "development",
+          "automation",
+          "team",
+          "security"
+        ],
+        "ai": [
+          "automation",
+          "development",
+          "security",
+          "team"
+        ]
+      }
+    }
   },
   "profiles": [
     {
       "id": "automation",
       "label": "Automation",
       "role": "Business Automation Engineer",
-      "summary": "Автоматизую повторювані операції, розробляю внутрішні інструменти й інтеграції. Маю комерційний досвід розробки, моніторингу, обробки даних, контролю якості і роботи з технічними командами.",
+      "summary": "Автоматизую повторювані бізнес-операції, розробляю внутрішні інструменти та API-інтеграції. Маю комерційний досвід пакетної обробки, моніторингу, контролю якості та організації роботи технічних команд.",
       "caseOrder": [
         "P03",
         "P17",
@@ -132,7 +545,7 @@
       "id": "integration",
       "label": "Integration",
       "role": "System Integration Engineer",
-      "summary": "З’єдную форми, облік і зовнішні сервіси через REST API, webhooks і S2S. Узгоджую браузерні та серверні події, реалізую механізми дедуплікації та контролю повторного надсилання. Діагностую обмін за логами і супроводжую серверну інфраструктуру.",
+      "summary": "Розробляю API-інтеграції для обміну даними між інформаційними системами. Працюю з REST API, webhooks і S2S, реалізую нормалізацію даних, дедуплікацію та контроль повторного надсилання подій. Діагностую помилки обміну й супроводжую серверну інфраструктуру.",
       "caseOrder": [
         "P01",
         "P05",
@@ -169,7 +582,6 @@
       ],
       "specializationOrder": [
         "i-sys",
-        "i-data",
         "i-events",
         "i-diag",
         "i-infra"
@@ -179,7 +591,7 @@
       "id": "leadership",
       "label": "Leadership",
       "role": "Technical Lead / Engineering Operations",
-      "summary": "Організовую роботу технічної команди і сам пишу код. Планую задачі, тримаю якість, стандарти і автоматизую повторювані перевірки.",
+      "summary": "Поєдную керівництво технічними командами з практичною розробкою. Маю досвід планування, впровадження KPI, стандартів розробки, контролю якості та автоматизації інженерних процесів.",
       "caseOrder": [
         "P04",
         "P14",
@@ -216,8 +628,6 @@
       ],
       "specializationOrder": [
         "l-team",
-        "l-kpi",
-        "l-review",
         "l-qa",
         "l-auto",
         "l-docs"
@@ -227,7 +637,7 @@
       "id": "development",
       "label": "Development",
       "role": "Full-Stack Developer",
-      "summary": "Розробляю вебрішення на PHP і JavaScript: компоненти, REST API, конфігураційні шаблони і супровід. Vue.js, Blade/Laravel, WordPress і OpenCart — попередній комерційний досвід.",
+      "summary": "Розробляю вебрішення на PHP і JavaScript: API-інтеграції, конфігураційні шаблони, компоненти та форми. Маю попередній комерційний досвід роботи з Vue.js, Blade/Laravel, WordPress та OpenCart.",
       "caseOrder": [
         "P06",
         "P01",
@@ -266,9 +676,6 @@
         "d-stack",
         "d-components",
         "d-api",
-        "d-config",
-        "d-i18n",
-        "d-ui",
         "d-perf",
         "d-ops"
       ]
@@ -277,7 +684,7 @@
       "id": "ai",
       "label": "AI",
       "role": "Business Automation & Integration Engineer",
-      "summary": "Веду розробку з AI coding agents: формулюю вимоги, ділю задачу, перевіряю код і доводжу зміну до релізу. Комерційно розробляю автоматизацію, інтеграції та контроль якості.",
+      "summary": "Використовую AI coding agents у власних інженерних проєктах: формалізую вимоги, декомпозую завдання, перевіряю реалізацію та результати тестів. Комерційний досвід охоплює автоматизацію, системні інтеграції та веброзробку.",
       "caseOrder": [
         "P16",
         "P13",
@@ -314,8 +721,6 @@
       ],
       "specializationOrder": [
         "ai-agents",
-        "ai-req",
-        "ai-split",
         "ai-check",
         "ai-release"
       ]
