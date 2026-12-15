@@ -130,6 +130,7 @@
       if (!isPermutation(profile.caseOrder, domIds.cases) || !isPermutation(profile.skillOrder, domIds.skills) || !isPermutation(profile.achievementOrder, domIds.achievements)) {
         return;
       }
+      if (!isKnownList(profile.casePriority, domIds.cases) || !sameList(profile.caseOrder.slice(0, profile.casePriority.length), profile.casePriority)) return;
       if (!isKnownList(profile.specializationOrder, cardIds) || !uniqueGroups(profile.specializationOrder, cardsById)) return;
       byId.set(profile.id, profile);
     });
@@ -160,6 +161,20 @@
       if (delta !== 0) return delta;
       return originalIndex.get(left) - originalIndex.get(right);
     });
+  }
+
+  function selectCaseGroups(weightedOrder, selectedProfiles) {
+    var relevant = new Set();
+    selectedProfiles.forEach(function (profile) {
+      profile.casePriority.forEach(function (id) { relevant.add(id); });
+    });
+    var main = [];
+    var extra = [];
+    weightedOrder.forEach(function (id) {
+      if (relevant.has(id)) main.push(id);
+      else extra.push(id);
+    });
+    return { main: main, extra: extra };
   }
 
   function selectCards(presentation, selectedProfiles) {
@@ -207,13 +222,16 @@
     var achievements = Array.prototype.slice.call(doc.querySelectorAll("[data-achievement]"));
     var specializations = Array.prototype.slice.call(doc.querySelectorAll("[data-specialization]"));
     var usefulMore = doc.querySelector(".useful-more");
-    if (!role || !summary || !cases.length || !skills.length || !achievements.length || !specializations.length || !usefulMore) return null;
-    var caseParent = cases[0].parentElement;
+    var caseParent = doc.querySelector("[data-case-main]");
+    var otherDetails = doc.querySelector("[data-other-cases]");
+    var otherList = doc.querySelector("[data-other-list]");
+    if (!role || !summary || !cases.length || !skills.length || !achievements.length || !specializations.length || !usefulMore || !caseParent || !otherDetails || !otherList) return null;
     var skillParent = skills[0].parentElement;
     var achievementParent = achievements[0].parentElement;
     var specializationParent = specializations[0].parentElement;
-    if (!caseParent || !skillParent || !achievementParent || !specializationParent) return null;
-    if (cases.some(function (node) { return node.parentElement !== caseParent; })) return null;
+    if (!skillParent || !achievementParent || !specializationParent) return null;
+    if (otherList.parentElement !== otherDetails) return null;
+    if (cases.some(function (node) { return node.parentElement !== caseParent && node.parentElement !== otherList; })) return null;
     if (skills.some(function (node) { return node.parentElement !== skillParent; })) return null;
     if (achievements.some(function (node) { return node.parentElement !== achievementParent; })) return null;
     if (specializations.some(function (node) { return node.parentElement !== specializationParent; })) return null;
@@ -255,6 +273,8 @@
       achievements: achievements,
       specializations: specializations,
       usefulMore: usefulMore,
+      otherDetails: otherDetails,
+      otherList: otherList,
       details: details,
       caseParent: caseParent,
       skillParent: skillParent,
@@ -278,6 +298,17 @@
         return node.getAttribute(attributeName) === id;
       });
     });
+  }
+
+  function placeCases(dom, mainNodes, extraNodes) {
+    var mainFragment = document.createDocumentFragment();
+    mainNodes.forEach(function (node) { mainFragment.appendChild(node); });
+    dom.caseParent.appendChild(mainFragment);
+    var extraFragment = document.createDocumentFragment();
+    extraNodes.forEach(function (node) { extraFragment.appendChild(node); });
+    dom.otherList.appendChild(extraFragment);
+    dom.otherDetails.hidden = extraNodes.length === 0;
+    dom.otherDetails.open = false;
   }
 
   function placeUseful(dom, mainNodes, extraNodes, hiddenNodes) {
@@ -313,6 +344,8 @@
       specializationHidden: dom.specializations.map(function (node) { return node.hidden; }),
       specializationTier: dom.specializations.map(function (node) { return node.getAttribute("data-tier"); }),
       labelHidden: dom.usefulMore.hidden,
+      otherHidden: dom.otherDetails.hidden,
+      otherOpen: dom.otherDetails.open,
       details: Object.keys(dom.details).map(function (id) {
         return { id: id, parent: dom.details[id].parent, items: dom.details[id].items.slice() };
       })
@@ -320,7 +353,7 @@
     try {
       dom.role.textContent = profile.role;
       dom.summary.textContent = profile.summary;
-      reorder(dom.caseParent, orders.cases);
+      placeCases(dom, orders.mainCases, orders.extraCases);
       reorder(dom.skillParent, orders.skills);
       reorder(dom.achievementParent, orders.achievements);
       placeUseful(dom, placement.main, placement.extra, placement.hidden);
@@ -332,6 +365,8 @@
       dom.role.textContent = snapshot.role;
       dom.summary.textContent = snapshot.summary;
       reorder(dom.caseParent, snapshot.cases);
+      dom.otherDetails.hidden = snapshot.otherHidden;
+      dom.otherDetails.open = snapshot.otherOpen;
       reorder(dom.skillParent, snapshot.skills);
       reorder(dom.achievementParent, snapshot.achievements);
       reorder(dom.specializationParent, snapshot.gridChildren);
@@ -380,9 +415,11 @@
       return index === 0 ? config.weighting.primaryProfileCoefficient : config.weighting.additionalProfileCoefficient;
     });
     var caseOrder = prioritize(dom.ids.cases, selected.map(function (profile) { return profile.caseOrder; }), coefficients);
+    var caseGroups = selectCaseGroups(caseOrder, selected);
     var skillOrder = prioritize(dom.ids.skills, selected.map(function (profile) { return profile.skillOrder; }), coefficients);
     var achievementOrder = prioritize(dom.ids.achievements, selected.map(function (profile) { return profile.achievementOrder; }), coefficients);
-    var caseNodes = nodesInOrder(dom.cases, caseOrder, "data-case");
+    var mainCaseNodes = nodesInOrder(dom.cases, caseGroups.main, "data-case");
+    var extraCaseNodes = nodesInOrder(dom.cases, caseGroups.extra, "data-case");
     var skillNodes = nodesInOrder(dom.skills, skillOrder, "data-skill");
     var achievementNodes = nodesInOrder(dom.achievements, achievementOrder, "data-achievement");
     var cardSelection = selectCards(config.presentation, selected);
@@ -399,12 +436,13 @@
         nodes: nodesInOrder(dom.details[jobId].items, order, "data-detail")
       };
     });
-    if (caseNodes.indexOf(undefined) !== -1 || skillNodes.indexOf(undefined) !== -1 || achievementNodes.indexOf(undefined) !== -1 || mainNodes.indexOf(undefined) !== -1 || extraNodes.indexOf(undefined) !== -1 || detailPlans.some(function (plan) { return plan.nodes.indexOf(undefined) !== -1; })) {
+    if (mainCaseNodes.indexOf(undefined) !== -1 || extraCaseNodes.indexOf(undefined) !== -1 || skillNodes.indexOf(undefined) !== -1 || achievementNodes.indexOf(undefined) !== -1 || mainNodes.indexOf(undefined) !== -1 || extraNodes.indexOf(undefined) !== -1 || detailPlans.some(function (plan) { return plan.nodes.indexOf(undefined) !== -1; })) {
       return { applied: false, reason: "dom-mismatch" };
     }
 
     var applied = applyTargeting(dom, selected[0], {
-      cases: caseNodes,
+      mainCases: mainCaseNodes,
+      extraCases: extraCaseNodes,
       skills: skillNodes,
       achievements: achievementNodes
     }, {
@@ -420,7 +458,8 @@
       caseOrder: caseOrder,
       skillOrder: skillOrder,
       achievementOrder: achievementOrder,
-      cards: cardSelection
+      cards: cardSelection,
+      caseGroups: caseGroups
     };
   }
 
@@ -428,6 +467,7 @@
     parseFocus: parseFocus,
     prioritize: prioritize,
     selectCards: selectCards,
+    selectCaseGroups: selectCaseGroups,
     validateConfig: validateConfig,
     start: start
   };

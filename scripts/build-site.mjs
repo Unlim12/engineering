@@ -115,6 +115,7 @@ const profiles = catalog.profiles.map((profile) => {
     label: profile.label,
     role: profile.role,
     summary: profile.summary,
+    casePriority: profile.casePriority,
     caseOrder: fullOrder(profile.casePriority, catalog.caseOrder),
     skillOrder: profile.skillOrder,
     achievementOrder: profile.achievementOrder,
@@ -298,9 +299,13 @@ ${achievementItems}
 <section class="content" id="cases">
 <h2>Кейси</h2>
 <p class="intro">Коротко — навіщо рішення і як воно працює. Подробиці реалізації відкриваються в картці.</p>
-<div class="cases">
+<div class="cases" data-case-main>
 ${catalog.caseOrder.map(caseArticle).join("\n")}
 </div>
+<details class="other-cases" data-other-cases hidden>
+<summary>Інші проєкти</summary>
+<div class="cases" data-other-list></div>
+</details>
 </section>
 <section class="content" id="experience">
 <h2>Досвід</h2>
