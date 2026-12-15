@@ -333,7 +333,14 @@
     dom.specializationParent.appendChild(fragment);
   }
 
+  function restoreFocus(active) {
+    if (!active || active === document.body || active === document.documentElement || !document.contains(active)) return;
+    if (document.activeElement === active || typeof active.focus !== "function") return;
+    active.focus({ preventScroll: true });
+  }
+
   function applyTargeting(dom, profile, orders, placement) {
+    var active = document.activeElement;
     var snapshot = {
       role: dom.role.textContent,
       summary: dom.summary.textContent,
@@ -360,6 +367,7 @@
       placement.details.forEach(function (plan) {
         reorder(plan.parent, plan.nodes);
       });
+      restoreFocus(active);
       return true;
     } catch (error) {
       dom.role.textContent = snapshot.role;
@@ -379,6 +387,7 @@
       snapshot.details.forEach(function (plan) {
         reorder(plan.parent, plan.items);
       });
+      restoreFocus(active);
       return false;
     }
   }
